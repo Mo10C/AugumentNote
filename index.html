@@ -435,6 +435,58 @@
         @media (prefers-reduced-motion: reduce) {
             *, *::before, *::after { transition:none !important; }
         }
+        /* ===== 構成リスト ===== */
+        .tierc-S { --tc:#FF5A5F; } .tierc-A { --tc:#FF8A1F; } .tierc-B { --tc:#FFD21F; } .tierc-C { --tc:#A8E61D; } .tierc-X { --tc:#2ED8E6; } .tierc-none { --tc:#C9CFDA; }
+        .cic { flex:0 0 auto; position:relative; display:inline-flex; align-items:center; justify-content:center; width:44px; height:44px;
+               border:2px solid var(--ink); border-radius:12px; background:#22252F; overflow:hidden; box-shadow:inset 0 0 0 3px var(--tc, #C9CFDA); }
+        .cic img { width:100%; height:100%; object-fit:cover; display:block; }
+        .cic img.err { display:none; }
+        .cic .cic-alt { position:absolute; inset:0; display:flex; align-items:center; justify-content:center; color:#fff; font-size:12px; font-weight:800; z-index:-0; }
+        .cic img:not(.err) + .cic-alt { display:none; }
+        .cic-sm { width:32px; height:32px; border-radius:9px; border-width:1.5px; box-shadow:inset 0 0 0 2px var(--tc, #C9CFDA); }
+        .cic-lg { width:58px; height:58px; border-radius:14px; }
+        .cic .ctier { position:absolute; left:0; top:0; padding:0 4px; font-size:10px; line-height:14px; font-weight:800; color:var(--ink); background:var(--tc); border-bottom-right-radius:6px; }
+        .cic-sm .ctier { display:none; }
+
+        .comp-row { display:flex; flex-wrap:wrap; align-items:center; gap:5px; }
+        .comp-row .lbl { font-size:11px; font-weight:800; color:var(--sub); margin-right:2px; }
+        .comp-row .comp-chip { border:0; padding:0; background:none; line-height:0; }
+        .comp-add { border:1.5px dashed var(--sub); background:#fff; color:var(--sub); border-radius:9px; height:32px; padding:0 9px; font-size:12px; font-weight:800; }
+        .comp-add:hover { border-color:var(--ink); color:var(--ink); }
+
+        .comp-top { display:flex; flex-wrap:wrap; align-items:center; gap:10px; margin-bottom:12px; }
+        .comp-top .tl-hint { flex:1 1 260px; margin:0; }
+        .comp-tier { margin-bottom:14px; border:2px solid var(--ink); border-radius:var(--r-lg); background:var(--panel); box-shadow:var(--shadow); overflow:hidden; }
+        .comp-tier > h2 { margin:0; padding:6px 14px; font-size:15px; font-weight:800; background:var(--tc); border-bottom:2px solid var(--ink); display:flex; align-items:center; gap:8px; }
+        .comp-tier > h2 small { font-size:11px; font-weight:700; opacity:.75; }
+        .comp-items { display:flex; flex-direction:column; }
+        .comp-item { display:grid; grid-template-columns:auto minmax(0,1fr); gap:6px 12px; padding:10px 14px; border-top:1.5px solid var(--line); }
+        .comp-item:first-child { border-top:0; }
+        .comp-item > .cic-btn { grid-row:span 2; border:0; padding:0; background:none; align-self:start; }
+        .comp-line { display:flex; flex-wrap:wrap; align-items:center; gap:6px; }
+        .comp-name { flex:1 1 180px; min-width:0; padding:6px 9px; font-size:14px; font-weight:800; border:1.5px solid var(--line); border-radius:9px; background:var(--soft); }
+        .comp-name:focus, .comp-note:focus { outline:none; border-color:var(--ink); background:#FFFDF3; }
+        .comp-line select.sel { padding-top:5px; padding-bottom:5px; }
+        .comp-mini { min-width:32px; height:32px; padding:0 8px; border:1.5px solid var(--ink); border-radius:9px; background:#fff; font-weight:800; }
+        .comp-mini:disabled { opacity:.3; }
+        .comp-note { flex:1 1 100%; min-height:32px; padding:6px 9px; font-size:13px; border:1.5px solid var(--line); border-radius:9px; background:var(--soft); resize:none; overflow:hidden; }
+        .comp-src { font-size:11px; color:var(--sub); }
+        .comp-augs { display:flex; flex-wrap:wrap; align-items:center; gap:4px; flex:1 1 100%; }
+        .comp-augs .lbl { font-size:11px; font-weight:800; color:var(--sub); margin-right:2px; }
+        .comp-augs .ic { width:30px; height:30px; padding:2px; border-width:1.5px; border-radius:8px; cursor:pointer; }
+        .comp-augs .ic img { border-radius:5px; }
+        .comp-augs .none { font-size:12px; color:var(--sub); }
+
+        .cp-grid { display:grid; grid-template-columns:repeat(auto-fill, minmax(84px, 1fr)); gap:8px; }
+        .cp-tier { font-size:12px; font-weight:800; margin:4px 0 2px; color:var(--sub); }
+        .cp-btn { display:flex; flex-direction:column; align-items:center; gap:4px; padding:6px 4px; border:2px solid transparent; border-radius:12px; background:var(--soft); font-size:11px; font-weight:700; line-height:1.25; text-align:center; }
+        .cp-btn[aria-pressed="true"] { border-color:var(--ink); background:var(--accent); }
+        .cp-btn .nm { display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; word-break:break-all; }
+        .dlg-scroll { max-height:min(62vh, 560px); overflow:auto; display:flex; flex-direction:column; gap:6px; }
+        .dlg h3.dlg-title { margin:0; padding-right:40px; font-size:16px; }
+        .dlg-foot { display:flex; justify-content:flex-end; gap:8px; }
+        .champ-url { display:flex; gap:6px; }
+        .champ-url input { flex:1 1 auto; min-width:0; padding:6px 9px; border:1.5px solid var(--line); border-radius:9px; font-size:12px; }
     </style>
 </head>
 <body>
@@ -451,6 +503,7 @@
             <button data-view="list">一覧</button>
             <button data-view="tier">ティア表</button>
             <button data-view="pick">ピック補助</button>
+            <button data-view="comps">構成</button>
         </nav>
     </header>
 
@@ -488,6 +541,10 @@
                 <button class="chip p-da" data-val="da">妥</button>
                 <button class="chip p-batsu" data-val="batsu">×</button>
                 <button class="chip" data-val="none">未設定</button>
+            </div>
+            <div class="fgroup">
+                <span class="flbl">構成</span>
+                <select class="sel" id="comp-filter" aria-label="構成で絞り込み"></select>
             </div>
             <div class="fgroup">
                 <span class="flbl">並び順</span>
@@ -550,10 +607,19 @@
             <div id="pick-result" hidden></div>
             <details class="hist" id="pick-hist" hidden></details>
         </section>
+
+        <section id="view-comps" hidden>
+            <div class="comp-top">
+                <p class="tl-hint">構成の名前・ティア・代表チャンピオン・メモを編集できます。アイコンを押すと代表チャンピオンを変えられます。各オーグメントの「＋構成」から、相性のいい構成を選びます。</p>
+                <button class="btn primary" data-act="add-comp">＋ 構成を追加</button>
+                <button class="linkbtn" data-act="reset-comps">初期リスト（TFT Academy）に戻す</button>
+            </div>
+            <div id="comp-list"></div>
+        </section>
     </main>
 
     <footer class="foot">
-        <p>優先度とメモはこのブラウザに保存されます。別の端末やブラウザに移すときは「書き出し」したファイルを「読み込み」してください。</p>
+        <p>優先度・メモ・構成はこのブラウザに保存されます。別の端末やブラウザに移すときは「書き出し」したファイルを「読み込み」してください。</p>
         <div class="data-actions">
             <button class="btn primary" id="btn-save">保存</button>
             <button class="btn" id="btn-export">書き出し</button>
@@ -566,6 +632,25 @@
 <dialog class="dlg" id="detail" aria-label="オーグメントの詳細">
     <button class="slot-x dlg-close" data-act="close" aria-label="閉じる">×</button>
     <div class="dlg-body" id="detail-body"></div>
+</dialog>
+
+<dialog class="dlg" id="comp-pick" aria-label="相性のいい構成を選ぶ">
+    <button class="slot-x dlg-close" data-act="close" aria-label="閉じる">×</button>
+    <div class="dlg-body">
+        <h3 class="dlg-title" id="comp-pick-title"></h3>
+        <div class="dlg-scroll" id="comp-pick-grid"></div>
+        <div class="dlg-foot"><button class="linkbtn" data-act="goto-comps">構成リストを編集</button><button class="btn primary" data-act="close">決定</button></div>
+    </div>
+</dialog>
+
+<dialog class="dlg" id="champ-pick" aria-label="代表チャンピオンを選ぶ">
+    <button class="slot-x dlg-close" data-act="close" aria-label="閉じる">×</button>
+    <div class="dlg-body">
+        <h3 class="dlg-title">代表チャンピオンを選ぶ</h3>
+        <input type="search" class="search" id="champ-q" placeholder="名前で絞り込み" autocomplete="off">
+        <div class="dlg-scroll"><div class="cp-grid" id="champ-grid"></div></div>
+        <div class="champ-url"><input type="url" id="champ-url" placeholder="画像のURLを直接入れる（任意）"><button class="btn" data-act="use-url">使う</button></div>
+    </div>
 </dialog>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
@@ -1023,10 +1108,11 @@
         const UI_KEY = "noteUI_s19_v1";
         const ui = Object.assign({
             view:"list", tier:"silver", q:"", genres:[], rounds:[], prios:[], sort:"data", filtersOpen:false,
-            pickMode:"random", pickQ:""
+            pickMode:"random", pickQ:"", comp:""
         }, (()=>{ try { return JSON.parse(lsGet(UI_KEY) || "{}"); } catch(e){ return {}; } })());
         ui.q = ""; ui.pickQ = "";
-        if(!["list","tier","pick"].includes(ui.view)) ui.view = "list";
+        if(!["list","tier","pick","comps"].includes(ui.view)) ui.view = "list";
+        if(typeof ui.comp !== "string") ui.comp = "";
         if(!["all", ...TIERS].includes(ui.tier)) ui.tier = "silver";
         if(!["random","manual"].includes(ui.pickMode)) ui.pickMode = "random";
         delete ui.picks; delete ui.pickRound; delete ui.pickTier;
@@ -1042,6 +1128,7 @@
             if(ui.genres.length && !it.genres.some(g=>ui.genres.includes(g))) return false;
             if(ui.rounds.length && !it.rounds.some(r=>ui.rounds.includes(r))) return false;
             if(ui.prios.length && !ui.prios.includes(getPrio(it) || "none")) return false;
+            if(ui.comp && !getComps(it).includes(ui.comp)) return false;
             const q = ui.q.trim().toLowerCase();
             if(q){
                 const hay = (it.name + " " + it.effect + " " + getMemo(it) + " " + it.genres.join(" ")).toLowerCase();
@@ -1126,6 +1213,7 @@
                     '<div class="rwrap"><span class="lbl">出現</span><div class="rounds">'+roundChips(it)+'</div></div>'+
                     prioSeg(p)+
                 '</div>'+
+                compRowHTML(it)+
                 memoTA(it)+
             '</article>';
         }
@@ -1385,6 +1473,7 @@
                 (sl.pending ? '<p class="pending-note">リロールで出たものを下の一覧から選んでください。<button class="linkbtn" data-act="cancel-reroll">やめる</button></p>' : '')+
                 (getMemo(it).trim() ? memoTA(it) + '<p class="effect">'+esc(it.effect)+'</p>'
                                     : '<p class="effect">'+esc(it.effect)+'</p>' + memoTA(it))+
+                compRowHTML(it)+
                 '<div class="slot-tools">'+prioSeg(p)+
                     (ui.pickMode === "manual" ? '<button class="slot-x" data-act="unpick" aria-label="'+esc(it.name)+'を外す" title="外す">×</button>' : '')+
                 '</div>'+
@@ -1573,6 +1662,270 @@
             });
         }
 
+        // ===== 構成リスト =====
+        // 構成リストは compList_s19_v1 に、各オーグメントに付けた構成は comps-s19:オーグメント名 に保存する
+        const COMP_KEY = "compList_s19_v1", COMP_HERO_KEY = "compHeroLinked_s19_v1";
+        const COMP_TIERS = ["S","A","B","C","X",""];
+        const COMP_TIER_LABEL = { S:"S", A:"A", B:"B", C:"C", X:"X（状況次第）", "":"ティアなし" };
+        const CHAMP_BASE = "https://assets.tftacademy.com/champions/champion_icons/";
+        // 代表チャンピオン（TFT Academyの画像名 → 日本語名）。?付きは日本語名が推測
+        const CHAMPS = {"DA_19_Ahri":"アーリ","DA_AkaliKDA19":"アカリ（K/DA）","DA_Akali_TrueDamage19":"アカリ（True Damage）","DA_Alistar19":"アリスター","DA_Alune19":"アルーン","DA_Amumu19":"アムム","DA_Annie19":"アニー","DA_Aphelios19":"アフェリオス","DA_Ashe19":"アッシュ","DA_Aurora19":"オーロラ","DA_Bard19":"バード","DA_BaronNashor19":"バロンナッシャー","DA_Braum19":"ブラウム","DA_Briar19":"ブライアー","DA_Camille19":"カミール","DA_DrMundo19":"ドクター・ムンド","DA_Draven19":"ドレイヴン","DA_Ekko19":"エコー","DA_Elise19":"エリス","DA_Evelynn19":"イブリン","DA_Ezreal19":"エズリアル","DA_Galio19":"ガリオ","DA_Garen19":"ガレン","DA_Gnar19":"ナー","DA_Gragas19":"グラガス","DA_Graves19":"グレイブス","DA_Gwen19":"グウェン","DA_Illaoi19":"イラオイ","DA_Janna19":"ジャンナ","DA_Jax19":"ジャックス","DA_Jhin19":"ジン","DA_Jinx19":"ジンクス","DA_KSante19":"カ・サンテ","DA_Kaisa19":"カイ＝サ","DA_Karthus19":"カーサス","DA_Katarina19":"カタリナ","DA_Kayle19":"ケイル","DA_Kayn19":"ケイン","DA_Kennen19":"ケネン","DA_Kobuko19":"コブコ","DA_LeeSin19":"リー・シン","DA_Leona19":"レオナ","DA_Lillia19":"リリア","DA_Locke19":"ロック?","DA_Lucian19":"ルシアン","DA_Lulu19":"ルル","DA_Lux19":"ラックス","DA_Malzahar19":"マルザハール","DA_Mel19":"メル","DA_MissFortune19":"ミス・フォーチュン","DA_Nasus19":"ナサス","DA_Neeko19":"ニーコ","DA_Nidalee19":"ニダリー","DA_Nunu19":"ヌヌ＆ウィルンプ","DA_Olaf19":"オラフ","DA_Pyke19":"パイク","DA_Qiyana19":"キヤナ","DA_Rakan19":"ラカン","DA_Rell19":"レル","DA_RenataGlasc19":"レナータ・グラスク","DA_Renekton19":"レネクトン","DA_Samira19":"サミーラ","DA_Senna19":"セナ","DA_Seraphine19_Indie":"セラフィーン","DA_Sett19":"セト","DA_Shyvana19":"シヴァーナ","DA_Smeech19":"スミーチ?","DA_Sona19":"ソナ","DA_Swain19":"スウェイン","DA_Syndra19":"シンドラ","DA_Taliyah19":"タリヤ","DA_Taric19":"タリック","DA_Teemo19":"ティーモ","DA_Thresh19":"スレッシュ","DA_Tibbers19":"ティバーズ","DA_Tristana19":"トリスターナ","DA_TwistedFate19":"ツイステッド・フェイト","DA_Varus19":"ヴァルス","DA_Vayne19":"ヴェイン","DA_Vi19":"ヴァイ","DA_Viego19":"ヴィエゴ","DA_Vladimir19":"ブラッドミア","DA_Wukong19":"ウーコン","DA_Xayah19":"ザヤ","DA_Yasuo19":"ヤスオ","DA_Yone19":"ヨネ","DA_Yorick19":"ヨリック","DA_Yunara19":"ユナラ?","DA_Yuumi19":"ユーミ","DA_Zac19":"ザック","DA_Zeri19":"ゼリ","DA_Ziggs19":"ジグス","DA_Zoe19":"ゾーイ","TFT19_Demonvision_InfernalIdol":"インファーナルアイドル?"};
+        // 初期リスト：TFT Academy の Comp Tierlist（Set19 / Patch 19.1b、2026-12-07時点）。en は元の英語名
+        const DEFAULT_COMPS = [
+            ["ahri-alune","A","DA_19_Ahri","K/DA アーリ・アルーン","K/DA Ahri Alune"],
+            ["goth-baddie","A","DA_Zeri19","EDM ゼリ・ヴァイ（Jazz）","EDM Zeri Vi Jazz"],
+            ["vayne-graves","A","DA_Vayne19","Juggernaut ヴェイン・グレイブス","Juggernaut Vayne Graves"],
+            ["kda-reroll","A","DA_Neeko19","K/DA リロール","K/DA Reroll"],
+            ["beach-rock","A","DA_Graves19","Beach Pop ILLBEATS Encore グレイブス","Beach Pop ILLBEATS Encore Graves"],
+            ["jhin-flex","A","DA_Jhin19","Classical Jazz ジン","Classical Jazz Jhin"],
+            ["hyperpop-reroll","A","DA_Ziggs19","Hyperpop ジグス リロール","Hyperpop Ziggs Reroll"],
+            ["jazz-pentakill","A","DA_Kayle19","Jazz ケイル","Jazz Kayle"],
+            ["samira-qiyana","A","DA_Qiyana19","Renegade キヤナ リロール","Renegade Qiyana Reroll"],
+            ["backstage-access","A","DA_Aurora19","ロック・オーロラ","Locke Aurora"],
+            ["jaxdd","A","DA_Jax19","Bodyguard ジャックス EDM リロール","Bodyguard Jax EDM Reroll"],
+            ["ionic-spazz","B","DA_Jinx19","Jazz ジンクス・ユーミ・メル","Jazz Jinx Yuumi Mel"],
+            ["slayer-viego","B","DA_Viego19","Slayer ヴィエゴ・ブライアー リロール","Slayer Viego Briar Reroll"],
+            ["draven-viego","B","DA_Draven19","Trickshot ドレイヴン・ヴィエゴ リロール","Trickshot Draven Viego Reroll"],
+            ["malzahar-prodigy","B","DA_Malzahar19","Prodigy マルザハール リロール","Prodigy Malzahar Reroll"],
+            ["lucian-ez","B","DA_Ezreal19","Encore エズリアル リロール","Encore Ezreal Reroll"],
+            ["sad-senna","B","DA_Senna19","True Damage セナ リロール","True Damage Senna Reroll"],
+            ["ionic-spark","C","DA_Gwen19","Ionic Spark ジンクス・グウェン","Ionic Spark Jinx Gwen"],
+            ["firestarter","C","DA_AkaliKDA19","K/DA アーリ・アカリ・カイ＝サ","K/DA Ahri Akali Kai'sa"],
+            ["gu-damage","C","DA_Akali_TrueDamage19","True Damage アカリ・ヤスオ","True Damage Akali Yasuo"],
+            ["rock-idol","C","TFT19_Demonvision_InfernalIdol","Rock ヴェイン・ロック","Rock Vayne Locke"],
+            ["heartsteel","C","DA_Yone19","Heartsteel アフェリオス・アルーン","Heartsteel Aphelios Alune"],
+            ["sad-sax","C","DA_Bard19","アムム・バード リロール","Amumu Bard Reroll"],
+            ["ashe-lulu","C","DA_Ashe19","ルル・アッシュ リロール","Lulu Ashe Reroll"],
+            ["kaynarina","C","DA_Kayn19","Slayer ケイン・カタリナ リロール","Slayer Kayn Katarina Reroll"],
+            ["jugg-karthus","C","DA_Karthus19","Juggernaut カーサス リロール","Juggernaut Karthus Reroll"],
+            ["sona-max-cap","X","DA_Sona19","Collab ソナ（状況A）","Collab Sona"],
+            ["lifeguard-on-duty-renekton","X","DA_Renekton19","ライフガード勤務中 レネクトン（状況A）","Lifeguard on Duty Renekton Reroll"],
+            ["punch-line-sett","X","DA_Sett19","パンチライン セト（状況A）","Punch Line Sett Reroll"],
+            ["axe-crescendo-olaf","X","DA_Olaf19","アックス クレッシェンド オラフ（状況B）","Axe Crescendo Olaf Reroll"],
+            ["gu-feng","X","DA_Xayah19","Gu Feng ザヤ・ウーコン・リー・シン・ジャンナ（状況B）","Gu Feng Xayah Wukong Lee Sin Janna"],
+            ["dancin-n-prancin-lillia","X","DA_Lillia19","はっちゃけダンス リリア（状況B）","Dancin' n' Prancin' Lillia Reroll"],
+            ["hes-electric-kennen","X","DA_Kennen19","電撃のような彼 ケネン（状況C）","He's Electric Kennen Reroll"],
+            ["bite-marks-elise","X","DA_Elise19","Bite Marks エリス（状況C）","Bite Marks Elise Reroll"],
+            ["tibbers-i-cant-see-the-stage-annie","X","DA_Annie19","ティバーズ！ステージが見えない アニー（状況C）","Tibbers, I Can't See The Stage Annie"]
+        ].map(([id, tier, champ, name, en])=>({ id, tier, champ, name, en, note:"" }));
+        // ヒーローオーグメントは対応する構成を最初から付けておく（1回だけ・自分で付けた構成があれば触らない）
+        const HERO_LINKS = {"Bite Marks":"bite-marks-elise","アックス クレッシェンド":"axe-crescendo-olaf","はっちゃけダンス":"dancin-n-prancin-lillia","パンチライン":"punch-line-sett","電撃のような彼":"hes-electric-kennen","ティバーズ！ステージが見えない":"tibbers-i-cant-see-the-stage-annie","ライフガード勤務中":"lifeguard-on-duty-renekton"};
+
+        function loadComps(){
+            try {
+                const a = JSON.parse(lsGet(COMP_KEY) || "null");
+                if(Array.isArray(a)) return a.filter(c=>c && c.id).map(c=>({ id:String(c.id), tier:COMP_TIERS.includes(c.tier) ? c.tier : "", champ:String(c.champ || ""), name:String(c.name || ""), en:String(c.en || ""), note:String(c.note || "") }));
+            } catch(e){}
+            return DEFAULT_COMPS.map(c=>Object.assign({}, c));
+        }
+        let comps = loadComps();
+        const saveComps = () => lsSet(COMP_KEY, JSON.stringify(comps));
+        const compById = id => comps.find(c=>c.id === id);
+        const compsKey = it => it && it.name ? "comps-s19:" + it.name : "";
+        function getComps(it){
+            const k = compsKey(it); if(!k) return [];
+            try { const a = JSON.parse(lsGet(k) || "[]"); return Array.isArray(a) ? a.filter(id=>compById(id)) : []; } catch(e){ return []; }
+        }
+        function setComps(it, ids){
+            const k = compsKey(it); if(!k) return;
+            if(ids.length) lsSet(k, JSON.stringify(ids)); else { try { localStorage.removeItem(k); } catch(e){} }
+        }
+        function linkHeroAugments(){
+            if(lsGet(COMP_HERO_KEY)) return;
+            ITEMS.forEach(it=>{
+                const id = HERO_LINKS[it.name];
+                if(id && compById(id) && lsGet(compsKey(it)) === null) setComps(it, [id]);
+            });
+            lsSet(COMP_HERO_KEY, "1");
+        }
+        const champSrc = c => { const v = String(c || "").trim(); return !v ? "" : (/^https?:\/\//i.test(v) ? v : CHAMP_BASE + encodeURIComponent(v) + ".webp"); };
+        const champName = c => CHAMPS[c] || (String(c || "").replace(/^DA_|19|_/g, " ").trim() || "?");
+        function compIconHTML(c, size, showTier){
+            const t = c.tier || "none";
+            return '<span class="cic'+(size ? " cic-"+size : "")+' tierc-'+t+'" title="'+esc(c.name)+'">'+
+                (champSrc(c.champ) ? '<img src="'+esc(champSrc(c.champ))+'" alt="" loading="lazy" decoding="async" draggable="false" onerror="this.classList.add(\'err\')">' : '')+
+                '<span class="cic-alt">'+esc((c.name || "?").slice(0, 2))+'</span>'+
+                (showTier && c.tier ? '<span class="ctier">'+c.tier+'</span>' : '')+'</span>';
+        }
+        // オーグメント側の「構成」行
+        function compRowHTML(it){
+            if(!it || !it.uid) return "";
+            const list = getComps(it).map(compById);
+            return '<div class="comp-row" data-cuid="'+it.uid+'"><span class="lbl">構成</span>'+
+                list.map(c=>'<button class="comp-chip" data-act="link-comps" data-uid="'+it.uid+'" aria-label="'+esc(c.name)+'">'+compIconHTML(c, "sm")+'</button>').join("")+
+                '<button class="comp-add" data-act="link-comps" data-uid="'+it.uid+'">'+(list.length ? "編集" : "＋構成")+'</button></div>';
+        }
+        function refreshCompRows(uid){
+            $$('.comp-row[data-cuid="'+uid+'"]').forEach(el=>{ el.outerHTML = compRowHTML(BY_UID[uid]); });
+        }
+
+        // --- 構成を選ぶダイアログ ---
+        function openCompPick(uid){
+            const it = BY_UID[uid]; if(!it) return;
+            const dlg = $("#comp-pick");
+            dlg.dataset.uid = uid;
+            $("#comp-pick-title").textContent = "「" + it.name + "」に合う構成";
+            renderCompPick();
+            dlg.showModal();
+        }
+        function renderCompPick(){
+            const it = BY_UID[$("#comp-pick").dataset.uid]; if(!it) return;
+            const sel = new Set(getComps(it));
+            const html = COMP_TIERS.map(t=>{
+                const list = comps.filter(c=>c.tier === t); if(!list.length) return "";
+                return '<div class="cp-tier">'+COMP_TIER_LABEL[t]+'</div><div class="cp-grid">'+list.map(c=>
+                    '<button class="cp-btn" data-id="'+esc(c.id)+'" aria-pressed="'+sel.has(c.id)+'" title="'+esc(c.name + (c.note ? "\n" + c.note : ""))+'">'+compIconHTML(c, "", true)+'<span class="nm">'+esc(c.name)+'</span></button>').join("")+'</div>';
+            }).join("");
+            $("#comp-pick-grid").innerHTML = html || '<div class="empty"><p>構成がありません。「構成」タブで追加してください。</p></div>';
+        }
+        function bindCompPick(){
+            const dlg = $("#comp-pick");
+            dlg.addEventListener("click", e=>{
+                if(e.target === dlg || e.target.closest('[data-act="close"]')){ dlg.close(); return; }
+                if(e.target.closest('[data-act="goto-comps"]')){
+                    dlg.close(); if($("#detail").open) $("#detail").close();
+                    ui.view = "comps"; saveUI(); showView(); window.scrollTo({ top:0 }); return;
+                }
+                const b = e.target.closest(".cp-btn"); if(!b) return;
+                const it = BY_UID[dlg.dataset.uid], ids = getComps(it), id = b.dataset.id;
+                setComps(it, ids.includes(id) ? ids.filter(x=>x !== id) : [...ids, id]);
+                b.setAttribute("aria-pressed", String(!ids.includes(id)));
+            });
+            dlg.addEventListener("close", ()=>{
+                const uid = dlg.dataset.uid;
+                if(ui.comp || ui.view === "comps") render(); else refreshCompRows(uid);
+                if($("#detail").open) refreshCompRows(uid);
+            });
+            // 一覧・ピック補助・詳細の「＋構成」ボタン（各画面のクリック処理より先に拾う）
+            document.addEventListener("click", e=>{
+                const b = e.target.closest('[data-act="link-comps"]'); if(!b) return;
+                e.stopPropagation(); e.preventDefault();
+                openCompPick(b.dataset.uid);
+            }, true);
+        }
+
+        // --- 構成リスト画面 ---
+        function augsOfComp(id){ return ITEMS.filter(it=>getComps(it).includes(id)); }
+        function compItemHTML(c, i, list){
+            const augs = augsOfComp(c.id);
+            return '<div class="comp-item" data-id="'+esc(c.id)+'">'+
+                '<button class="cic-btn" data-act="champ" title="代表チャンピオンを変える（'+esc(champName(c.champ))+'）">'+compIconHTML(c, "lg")+'</button>'+
+                '<div class="comp-line">'+
+                    '<input class="comp-name" value="'+esc(c.name)+'" placeholder="構成の名前" aria-label="構成の名前">'+
+                    '<select class="sel comp-tier-sel" aria-label="ティア">'+COMP_TIERS.map(t=>'<option value="'+t+'"'+(t === c.tier ? " selected" : "")+'>'+(t || "－")+'</option>').join("")+'</select>'+
+                    '<button class="comp-mini" data-act="up" title="上へ"'+(i === 0 ? " disabled" : "")+'>↑</button>'+
+                    '<button class="comp-mini" data-act="down" title="下へ"'+(i === list.length - 1 ? " disabled" : "")+'>↓</button>'+
+                    '<button class="comp-mini" data-act="del" title="削除">×</button>'+
+                '</div>'+
+                '<div class="comp-line">'+
+                    '<textarea class="comp-note" rows="1" placeholder="メモ（立ち回り・キャリーなど）" aria-label="メモ">'+esc(c.note)+'</textarea>'+
+                    '<div class="comp-augs"><span class="lbl">相性のいいオーグメント '+augs.length+'</span>'+
+                        (augs.length ? augs.map(it=>'<span class="ic t-'+it.tier+'" data-uid="'+it.uid+'" title="'+esc(it.name)+'"><img src="'+esc(it.icon)+'" alt="'+esc(it.name)+'" loading="lazy" onerror="this.classList.add(\'err\')"></span>').join("") : '<span class="none">まだありません（一覧やピック補助の「＋構成」から付けられます）</span>')+
+                    '</div>'+
+                    (c.en ? '<span class="comp-src">TFT Academy: '+esc(c.en)+'</span>' : '')+
+                '</div>'+
+            '</div>';
+        }
+        function renderComps(){
+            $("#comp-list").innerHTML = COMP_TIERS.map(t=>{
+                const list = comps.filter(c=>c.tier === t);
+                if(!list.length && t === "") return "";
+                return '<section class="comp-tier tierc-'+(t || "none")+'" data-tier="'+t+'"><h2>'+COMP_TIER_LABEL[t]+' <small>'+list.length+'件</small></h2>'+
+                    '<div class="comp-items">'+(list.map(compItemHTML).join("") || '<div class="comp-item"><span class="comp-src">この段の構成はありません</span></div>')+'</div></section>';
+            }).join("");
+            $$("#comp-list .comp-note").forEach(autoGrow);
+        }
+        function moveComp(id, dir){
+            const c = compById(id); if(!c) return;
+            const same = comps.filter(x=>x.tier === c.tier);
+            const j = same.indexOf(c) + dir; if(j < 0 || j >= same.length) return;
+            const a = comps.indexOf(c), b = comps.indexOf(same[j]);
+            [comps[a], comps[b]] = [comps[b], comps[a]];
+            saveComps(); renderComps();
+        }
+        let champTarget = null;
+        function openChampPick(id){
+            champTarget = id;
+            $("#champ-q").value = ""; $("#champ-url").value = "";
+            renderChampGrid();
+            $("#champ-pick").showModal();
+        }
+        function renderChampGrid(){
+            const q = $("#champ-q").value.trim().toLowerCase();
+            const cur = (compById(champTarget) || {}).champ;
+            const list = Object.keys(CHAMPS).filter(k=>!q || (CHAMPS[k] + " " + k).toLowerCase().includes(q))
+                .sort((a,b)=>collator.compare(CHAMPS[a], CHAMPS[b]));
+            $("#champ-grid").innerHTML = list.map(k=>'<button class="cp-btn" data-champ="'+esc(k)+'" aria-pressed="'+(k === cur)+'">'+
+                compIconHTML({ champ:k, name:CHAMPS[k], tier:"" }, "")+'<span class="nm">'+esc(CHAMPS[k])+'</span></button>').join("") || '<p class="comp-src">見つかりません</p>';
+        }
+        function setChamp(v){
+            const c = compById(champTarget); if(!c) return;
+            c.champ = v; saveComps();
+            $("#champ-pick").close();
+            renderComps(); syncCompFilter();
+        }
+        function syncCompFilter(){
+            const sel = $("#comp-filter");
+            if(ui.comp && !compById(ui.comp)) ui.comp = "";
+            sel.innerHTML = '<option value="">すべて</option>' + COMP_TIERS.map(t=>{
+                const list = comps.filter(c=>c.tier === t); if(!list.length) return "";
+                return '<optgroup label="'+esc(COMP_TIER_LABEL[t])+'">'+list.map(c=>'<option value="'+esc(c.id)+'">'+esc(c.name)+'</option>').join("")+'</optgroup>';
+            }).join("");
+            sel.value = ui.comp || "";
+        }
+        function bindComps(){
+            const top = $("#view-comps");
+            top.addEventListener("click", e=>{
+                const a = e.target.closest("[data-act]");
+                const aug = e.target.closest(".comp-augs .ic[data-uid]");
+                if(aug){ openDetail(aug.dataset.uid); return; }
+                if(!a) return;
+                const act = a.dataset.act, row = a.closest(".comp-item"), id = row ? row.dataset.id : null;
+                if(act === "add-comp"){
+                    const c = { id:"c" + Date.now().toString(36), tier:"A", champ:"", name:"新しい構成", en:"", note:"" };
+                    comps.push(c); saveComps(); renderComps(); syncCompFilter();
+                    const inp = $('.comp-item[data-id="'+c.id+'"] .comp-name');
+                    if(inp){ inp.scrollIntoView({ block:"center" }); inp.focus(); inp.select(); }
+                } else if(act === "reset-comps"){
+                    if(!confirm("構成リストを初期リスト（TFT Academy）に戻します。自分で追加・編集した構成は消えます（初期リストと同じ構成に付けた相性は残ります）。よろしいですか？")) return;
+                    comps = DEFAULT_COMPS.map(c=>Object.assign({}, c)); saveComps(); renderComps(); syncCompFilter();
+                    toast("初期リストに戻しました");
+                } else if(act === "champ") openChampPick(id);
+                else if(act === "up") moveComp(id, -1);
+                else if(act === "down") moveComp(id, 1);
+                else if(act === "del"){
+                    const c = compById(id); if(!c) return;
+                    const n = augsOfComp(id).length;
+                    if(!confirm("「" + c.name + "」を削除します。" + (n ? n + "件のオーグメントに付けた相性も外れます。" : "") + "よろしいですか？")) return;
+                    comps = comps.filter(x=>x.id !== id); saveComps(); renderComps(); syncCompFilter();
+                }
+            });
+            top.addEventListener("input", e=>{
+                const row = e.target.closest(".comp-item"); if(!row) return;
+                const c = compById(row.dataset.id); if(!c) return;
+                if(e.target.matches(".comp-name")){ c.name = e.target.value; saveComps(); }
+                else if(e.target.matches(".comp-note")){ c.note = e.target.value; saveComps(); autoGrow(e.target); }
+            });
+            top.addEventListener("change", e=>{
+                if(e.target.matches(".comp-name")){ syncCompFilter(); return; }
+                if(!e.target.matches(".comp-tier-sel")) return;
+                const c = compById(e.target.closest(".comp-item").dataset.id); if(!c) return;
+                c.tier = e.target.value; saveComps(); renderComps(); syncCompFilter();
+            });
+            const cp = $("#champ-pick");
+            cp.addEventListener("click", e=>{
+                if(e.target === cp || e.target.closest('[data-act="close"]')){ cp.close(); return; }
+                if(e.target.closest('[data-act="use-url"]')){
+                    const v = $("#champ-url").value.trim();
+                    if(!/^https?:\/\//i.test(v)){ toast("http から始まる画像URLを入れてください", true); return; }
+                    setChamp(v); return;
+                }
+                const b = e.target.closest(".cp-btn[data-champ]"); if(b) setChamp(b.dataset.champ);
+            });
+            $("#champ-q").addEventListener("input", renderChampGrid);
+            $("#comp-filter").addEventListener("change", e=>{ ui.comp = e.target.value; saveUI(); syncToolbar(); render(); });
+        }
+
         // ===== 詳細ダイアログ =====
         function openDetail(uid){
             const it = BY_UID[uid]; if(!it) return;
@@ -1582,6 +1935,7 @@
                 '<div class="c-head">'+iconHTML(it,"lg")+'<div class="c-titles"><h3 class="c-title">'+esc(it.name)+'</h3><div class="genres">'+tierTag(it)+genreBadges(it)+'</div></div></div>'+
                 '<p class="effect">'+esc(it.effect)+'</p>'+
                 '<div class="row-between"><div class="rwrap c-foot"><span class="lbl">出現</span><div class="rounds">'+roundChips(it)+'</div></div>'+prioSeg(p)+'</div>'+
+                compRowHTML(it)+
                 memoTA(it, 2);
             dlg.showModal();
             autoGrow($("textarea.memo", dlg));
@@ -1608,13 +1962,14 @@
                 $$(".chip", g).forEach(c=>c.setAttribute("aria-pressed", String(arr.includes(c.dataset.val))));
             });
             $("#sort").value = ui.sort;
-            const n = ui.genres.length + ui.rounds.length + ui.prios.length;
+            if($("#comp-filter").value !== (ui.comp || "")) $("#comp-filter").value = ui.comp || "";
+            const n = ui.genres.length + ui.rounds.length + ui.prios.length + (ui.comp ? 1 : 0);
             $("#filt-n").textContent = n ? String(n) : "";
             $("#toolbar").classList.toggle("collapsed", !ui.filtersOpen);
             $("#filt-toggle").setAttribute("aria-expanded", String(!!ui.filtersOpen));
         }
         function clearFilters(){
-            ui.genres = []; ui.rounds = []; ui.prios = []; ui.q = "";
+            ui.genres = []; ui.rounds = []; ui.prios = []; ui.q = ""; ui.comp = "";
             $("#search").value = "";
             saveUI(); syncToolbar(); render();
         }
@@ -1659,12 +2014,13 @@
         function render(){
             if(ui.view === "list") renderList();
             else if(ui.view === "tier") renderTier();
+            else if(ui.view === "comps") renderComps();
             else renderPick();
         }
         function showView(){
             $$("#view-seg button").forEach(b=>b.setAttribute("aria-pressed", String(b.dataset.view === ui.view)));
-            ["list","tier","pick"].forEach(v=>{ $("#view-"+v).hidden = (v !== ui.view); });
-            $("#toolbar").hidden = (ui.view === "pick");
+            ["list","tier","pick","comps"].forEach(v=>{ $("#view-"+v).hidden = (v !== ui.view); });
+            $("#toolbar").hidden = (ui.view === "pick" || ui.view === "comps");
             render();
         }
 
@@ -1690,7 +2046,7 @@
             try {
                 for(let i=0; i<localStorage.length; i++){
                     const k = localStorage.key(i);
-                    if(/^(prio|memo)-s19:/.test(k) || k === HIST_KEY) data[k] = localStorage.getItem(k);
+                    if(/^(prio|memo|comps)-s19:/.test(k) || k === HIST_KEY || k === COMP_KEY) data[k] = localStorage.getItem(k);
                 }
             } catch(e){ toast("このブラウザでは保存データを読み出せません", true); return; }
             const payload = { app:"tft-augment-note", set:19, savedAt:new Date().toISOString(), data };
@@ -1719,11 +2075,11 @@
                     Object.keys(data).forEach(k=>{
                         const m = /^(prio|memo)-n:(.*)$/.exec(k);
                         if(m){ conv[m[1] + "-s19:" + m[2]] = data[k]; }
-                        else if(/^(prio|memo)-s19:/.test(k) || k === HIST_KEY){ conv[k] = data[k]; }
+                        else if(/^(prio|memo|comps)-s19:/.test(k) || k === HIST_KEY || k === COMP_KEY){ conv[k] = data[k]; }
                     });
                     const keys = Object.keys(conv);
                     if(!keys.length) throw new Error("優先度・メモのデータが入っていません");
-                    if(!confirm("バックアップを読み込み、今の優先度とメモを上書きします。よろしいですか？")) return;
+                    if(!confirm("バックアップを読み込み、今の優先度・メモ・構成を上書きします。よろしいですか？")) return;
                     keys.forEach(k=>lsSet(k, conv[k]));
                     // 旧方式（番号キー）のバックアップなら、再読込時に名前キーへ移し替える
                     toast("読み込みました（" + keys.length + "件）。再表示します");
@@ -1760,7 +2116,9 @@
             $("#btn-import").addEventListener("click", ()=>$("#import-file").click());
             $("#import-file").addEventListener("change", importData);
 
-            bindToolbar(); bindList(); bindTierDrag(); bindPick(); bindDetail();
+            linkHeroAugments();
+            bindToolbar(); bindList(); bindTierDrag(); bindPick(); bindDetail(); bindCompPick(); bindComps();
+            syncCompFilter();
             syncToolbar();
             showView();
             window.addEventListener("resize", ()=>$$("textarea.memo").forEach(autoGrow));
